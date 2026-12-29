@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c10">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>WARBLOX | Roblox Top Up</title>
+<style>
+:root{--bg:#090a0f;--panel:#19171a;--panel2:#100f12;--line:#49353a;--cyan:#ff555b;--blue:#c92732;--text:#fff8f2;--muted:#c2b4b2;--green:#36d69a;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 7%,#57151c 0,transparent 34rem),radial-gradient(ellipse at 5% 45%,#32151a 0,transparent 30rem),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px}
+.logo{display:block;width:clamp(125px,24vw,205px);height:auto;max-height:62px;object-fit:contain}
+.controls{display:flex;align-items:center;gap:9px}
+.switch{display:flex;padding:4px;border:1px solid #694047;background:#25191e;border-radius:999px}
+.switch button{border:0;border-radius:999px;padding:8px 12px;background:transparent;color:#b9cbe4;font-weight:800;cursor:pointer}
+.switch button.active{background:linear-gradient(135deg,#d52c39,#ff6262);color:white;box-shadow:0 3px 12px #d52c3955}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#c92732,#ff686e);font-weight:900;font-size:1.2rem;border:2px solid #a94149;margin-left:4px}
+.promo{margin:8px 0 44px;border:1px solid #704047;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#241316}
+.promo img{display:block;width:100%;height:auto}
+.hero{padding:0 0 52px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #9a3b43;background:#421b21aa;color:#ffb0a9;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.88rem;letter-spacing:.02em}
+h1{font-size:clamp(2.5rem,8vw,4.8rem);line-height:1.08;letter-spacing:-.055em;margin:28px 0 20px;max-width:780px}
+.accent{color:#ff6268}
+.lead{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--muted);max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:48px 0 30px;max-width:800px}
+.stat strong{display:block;font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.2;letter-spacing:-.04em}
+.stat span{display:block;color:var(--muted);font-size:1rem;margin-top:7px}
+.discord{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:16px;padding:15px 24px;background:#8f2934;color:white;font-weight:850;font-size:1.05rem;box-shadow:0 9px 25px #8f293444}
+.username-card{margin:0 0 20px}.order-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:20px;align-items:start;padding-bottom:44px}
+.card{background:linear-gradient(145deg,#21191d,#111014);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.card h2{font-size:1.35rem;margin:0 0 22px}
+label{display:block;color:#c1d0e5;margin:0 0 9px;font-weight:650}
+.field{margin-bottom:22px}
+input{width:100%;border:1px solid #574047;background:#100e12;color:white;border-radius:15px;padding:16px;font:inherit;font-size:1.05rem;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #ff555b22}
+.grid-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amount{background:#100e12;border:1.5px solid #514047;border-radius:15px;padding:14px 7px;color:white;cursor:pointer;font:inherit;font-weight:850}
+.amount small{display:block;color:#9eb0ca;font-weight:550;font-size:.83rem;margin-top:2px}
+.amount.active{border:2px solid var(--cyan);background:linear-gradient(145deg,#4a1b22,#241216);box-shadow:0 0 18px #ff555b20}
+.hint{color:#9eafc9;font-size:.88rem;margin:10px 0 0}
+.summary{border:1px solid #514047;background:#100e12;border-radius:19px;padding:18px}
+.rowline{display:flex;justify-content:space-between;gap:12px;color:#aebed5;padding:7px 0}
+.rowline strong{color:#e8f1ff;text-align:right}
+.total-line{border-top:1px solid #514047;margin-top:9px;padding-top:17px;color:white;font-size:1.2rem;font-weight:850}
+.total-line strong{font-size:1.55rem;color:white}
+.statusline{margin:17px 0 0;color:#aabbd3}.open{color:var(--green);font-weight:900}.closed{color:#ff727b;font-weight:900}
+.btn{width:100%;border:0;border-radius:15px;padding:16px 18px;font:inherit;font-weight:900;cursor:pointer}
+.primary{margin-top:20px;background:linear-gradient(100deg,#c92732,#f05a50);color:#fff8f2;box-shadow:0 8px 22px #c9273233}
+.primary:disabled{background:#526174;color:#b9c4d2;box-shadow:none;cursor:not-allowed}
+.subnote{font-size:.88rem;color:#9eafc9;margin:13px 0 0}
+.side-info{color:#aebed5;font-size:.95rem}.side-info h3{color:white;margin:0 0 12px}.side-info p{margin:0 0 13px}
+.modal-bg{position:fixed;inset:0;background:#020914d9;display:grid;place-items:center;padding:16px;z-index:20}
+.modal{width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:22px;background:#19171a;border:1px solid #704047;padding:23px;box-shadow:0 25px 90px #0009}
+.modal h2{margin:0 0 8px;color:#fff}.modal-intro{color:#aebed5;margin:0 0 14px}
+.warning{border:1px solid #b77a3c;background:#38251e;border-radius:14px;padding:14px;color:#ffdfb7}
+.warning ul{padding-left:20px;margin:0}.warning li{margin:8px 0}
+.agree{display:flex;gap:11px;align-items:flex-start;margin:16px 0;color:#e5eefb;font-weight:700}
+.agree input{width:19px;height:19px;flex:none;accent-color:#ed454d;margin-top:3px}
+.payments{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.pay{border:1px solid #574047;border-radius:13px;padding:10px;background:#100e12;color:#dceaff;font-weight:800;cursor:pointer;text-align:left}
+.pay img{display:block;width:100%;height:112px;object-fit:contain;background:#fff;border-radius:9px;margin-bottom:9px}
+.pay.active{border:2px solid var(--cyan);color:#ff777b;background:#35171d}
+.voucher-box{margin-bottom:18px}.voucher-entry{display:flex;gap:8px}.voucher-entry input{min-width:0;flex:1}.voucher-btn{width:auto;padding:11px 16px;background:#a92732;color:white}.voucher-box .hint{margin-bottom:0}
+.secondary{margin-top:9px;background:#382329;color:#d7e5f8}
+.hidden{display:none!important}
+footer{text-align:center;color:#8095b2;padding:28px 10px 38px;font-size:.85rem}
+
+/* WARBLOX motion system */
+.hero h1 .scramble{display:inline-block;min-width:0;will-change:contents}
+.stat strong{font-variant-numeric:tabular-nums;display:inline-block;transition:transform .25s ease,color .25s ease}
+.stat strong.tick-pop{animation:tickPop .48s cubic-bezier(.2,.8,.2,1)}
+@keyframes tickPop{0%{transform:translateY(9px) scale(.96);opacity:.35}65%{transform:translateY(-2px) scale(1.025);opacity:1}100%{transform:translateY(0) scale(1)}}
+.btn{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .25s ease,filter .25s ease,box-shadow .25s ease,background .25s ease}
+.btn:not(:disabled):active{transform:scale(.975)}
+.btn.morph-press{animation:buttonMorph .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes buttonMorph{0%{transform:scale(1);border-radius:15px}35%{transform:scale(.965);border-radius:24px;filter:brightness(1.2)}70%{transform:scale(1.015);border-radius:12px}100%{transform:scale(1);border-radius:15px}}
+.btn.is-loading{pointer-events:none;filter:saturate(.8);}
+.btn.is-loading::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-bg{opacity:1;transition:opacity .22s ease;backdrop-filter:blur(7px)}
+.modal-bg.hidden{display:none!important}
+.modal{transform:translateY(0) scale(1);opacity:1;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease;animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes modalIn{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.modal.error-modal{border-color:#a83d48;box-shadow:0 25px 90px #000b,0 0 35px #c9273222}
+.error-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#511b25;color:#ff8a91;font-size:1.65rem;font-weight:900;margin-bottom:13px;box-shadow:inset 0 0 0 1px #b84b56}
+.closed-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 25%,#57151c 0,transparent 32rem),#090a0f}
+.closed-panel{width:min(480px,100%);padding:30px 24px;text-align:center;border:1px solid #704047;border-radius:26px;background:linear-gradient(145deg,#21191d,#111014);box-shadow:0 25px 80px #000a;animation:modalIn .45s ease both}
+.closed-icon{width:76px;height:76px;border-radius:23px;margin:0 auto 18px;display:grid;place-items:center;background:#511b25;color:#ff858c;font-size:2.2rem;box-shadow:0 0 35px #c9273233}
+.closed-panel h1{font-size:2rem;margin:0 0 10px;letter-spacing:-.03em}
+.closed-panel p{color:#c2b4b2;margin:0 0 20px}
+.closed-panel .closed-brand{font-weight:900;letter-spacing:.12em;color:#ff777b;margin-bottom:18px}
+.field.invalid input{border-color:#ff6268;box-shadow:0 0 0 3px #ff555b22}
+.roblox-validation{margin-top:12px;font-size:.9rem;color:#aebed5;min-height:24px}
+.roblox-validation-status{display:flex;align-items:center;gap:8px}
+.roblox-validation-status.checking::before{content:"";width:13px;height:13px;border:2px solid #ffffff44;border-top-color:#ff777b;border-radius:50%;animation:spin .7s linear infinite}
+.roblox-validation-status.valid{color:#79dca1}.roblox-validation-status.invalid{color:#ff9b9b}.roblox-validation-status.warning{color:#ffd28a}
+.roblox-profile{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px;background:#100e12;border:1px solid #514047;border-radius:14px}
+.roblox-profile img{width:52px;height:52px;border-radius:13px;object-fit:cover;background:#282329}
+.roblox-profile-info{display:flex;flex-direction:column;min-width:0;flex:1}.roblox-profile-info strong{color:#fff;overflow-wrap:anywhere}.roblox-profile-info span{color:#9eafc9;font-size:.82rem}
+.roblox-valid-badge{color:#79dca1;font-weight:850;font-size:.78rem}
+.voucher-message-success{color:#79dca1!important}.voucher-message-error{color:#ff9b9b!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+@media(max-width:760px){.topbar{flex-wrap:wrap}.controls{gap:5px}.switch button{padding:7px 9px}.avatar{width:38px;height:38px}.promo{margin-bottom:38px}.hero{padding-bottom:35px}.stats{gap:12px;margin:35px 0 25px}.stat span{font-size:.85rem}.order-area{grid-template-columns:1fr}.card{padding:19px}.grid-amounts{gap:8px}.amount{padding:12px 4px;font-size:.92rem}}
+@media(max-width:390px){.logo{width:112px}.controls{gap:3px}.switch button{padding:7px;font-size:.82rem}.avatar{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <img class="logo" src="https://cdn.phototourl.com/member/2026-12-29-5ece63bf-3720-4d8f-bce0-23135555964e.png" alt="WARBLOX" onerror="this.style.display='none'">
+  <div class="controls">
+    <div class="switch" aria-label="Currency"><button id="idrBtn" class="active" type="button">IDR</button><button id="usdBtn" type="button">USD</button></div>
+    <div class="switch" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
+  </div>
+</header>
+
+<div class="promo"><img src="https://cdn.phototourl.com/member/2026-12-29-d1bc9a98-6dcb-48c7-b03c-ca1177da91a0.jpg" alt="Banner promo WARBLOX"></div>
+
+<section class="hero">
+  <div class="pill" id="eyebrow">SEND ROBUX RESMI · TANPA PASSWORD</div>
+  <h1><span id="heroLine1">Top Up Robux,</span><br><span class="accent" id="heroLine2">lebih praktis.</span></h1>
+  <p class="lead" id="heroLead">Pilih jumlah Robux, cek total harga, lalu lanjutkan pesanan melalui WhatsApp. Pembayaran dan konfirmasi dilakukan langsung bersama admin.</p>
+  <div class="stats">
+    <div class="stat"><strong id="ordersStat">2.645</strong><span id="ordersLabel">pesanan sukses</span></div>
+    <div class="stat"><strong id="robuxStat">1.094.128</strong><span id="robuxLabel">Robux terkirim</span></div>
+    <div class="stat"><strong id="timeStat">± 1 menit</strong><span id="timeLabel">rata-rata proses</span></div>
+  </div>
+  <a class="discord" id="communityLink" href="#" target="_blank" rel="noopener">◉ <span id="communityText">Gabung komunitas</span></a>
+</section>
+
+<section class="card username-card">
+  <h2 id="usernameBlockTitle">👤 Username Roblox</h2>
+  <div class="field" style="margin-bottom:0">
+    <label for="username" id="usernameLabel">Masukkan username Roblox</label>
+    <input id="username" maxlength="20" autocomplete="off" placeholder="Contoh: Kenji1267">
+    <p class="hint" id="usernameHint">Pastikan username benar, bukan display name.</p>
+    <div id="robloxValidation" class="roblox-validation" aria-live="polite">
+      <div class="roblox-validation-status" id="robloxValidationStatus">Username akan diperiksa otomatis oleh Roblox.</div>
+      <div class="roblox-profile hidden" id="robloxProfile">
+        <img id="robloxAvatar" alt="Avatar Roblox" loading="lazy">
+        <div class="roblox-profile-info"><strong id="robloxProfileName"></strong><span id="robloxProfileMeta"></span></div>
+        <span class="roblox-valid-badge">✓ Valid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order-area">
+  <div class="card">
+    <h2 id="orderTitle">🛒 Pilih Jumlah Robux</h2>
+    <div class="field">
+      <label id="amountLabel">Pilih jumlah Robux</label>
+      <div class="grid-amounts" id="amounts"></div>
+      <div class="field" style="margin-top:18px;margin-bottom:0">
+        <label for="customAmount" id="customLabel">Atau masukkan jumlah sendiri</label>
+        <input id="customAmount" type="number" inputmode="numeric" min="50" max="10000" step="1" placeholder="Contoh: 150">
+        <p class="hint" id="unitPrice">Harga bebas: Rp115 / Robux</p>
+        <p class="hint" id="limits">Minimum 50 R$ · Maksimum 10.000 R$</p>
+      </div>
+    </div>
+  </div>
+  <aside class="card">
+    <h2 id="voucherTitle">🎟️ Kode Voucher (Opsional)</h2>
+    <div class="summary voucher-box">
+      <div class="voucher-entry">
+        <input id="voucherInput" type="text" maxlength="40" autocomplete="off" placeholder="Masukkan kode voucher">
+        <button class="btn voucher-btn" id="applyVoucherBtn" type="button">Pakai</button>
+      </div>
+      <p class="hint" id="voucherMessage" aria-live="polite">Pesan tanpa voucher juga bisa.</p>
+    </div>
+    <h2 id="summaryTitle">📋 Ringkasan</h2>
+    <div class="summary">
+      <div class="rowline"><span id="summaryUsernameLabel">Username</span><strong id="sumUser">-</strong></div>
+      <div class="rowline"><span id="summaryAmountLabel">Jumlah Robux</span><strong id="sumAmount">0 R$</strong></div>
+      <div class="rowline hidden" id="sumVoucherRow"><span>Kode Voucher</span><strong id="sumVoucher">-</strong></div>
+      <div class="rowline hidden" id="sumBonusRow"><span>Bonus Robux</span><strong id="sumBonus">-</strong></div>
+      <div class="rowline hidden" id="sumReceivedRow"><span>Total Robux Diterima</span><strong id="sumReceived">-</strong></div>
+      <div class="rowline total-line"><span id="totalLabel">Total harga</span><strong id="total">Rp0</strong></div>
+    </div>
+    <p class="statusline"><span id="storeLabel">Status toko:</span> <b id="storeStatus" class="open">BUKA</b></p>
+    <button class="btn primary" id="orderBtn">Pesan Sekarang</button>
+    <p class="subnote" id="orderNote">Pesanan akan diteruskan ke WhatsApp. Tidak ada pembayaran di halaman ini.</p>
+    <p class="subnote" id="closedNote" hidden>Toko sedang tutup. Silakan kembali nanti.</p>
+  </aside>
+</section>
+<footer>© <span id="year"></span> WARBLOX · <span id="footerText">Layanan top up Robux</span></footer>
+</div>
+
+<div class="closed-screen hidden" id="closedScreen" role="status" aria-live="polite">
+ <div class="closed-panel">
+  <div class="closed-brand">WARBLOX</div>
+  <div class="closed-icon">×</div>
+  <h1 id="closedPageTitle">Toko Sedang Tutup</h1>
+  <p id="closedPageText">Maaf, toko sedang tidak menerima pesanan saat ini. Silakan kembali lagi nanti.</p>
+  <button class="btn primary" id="closedRefreshBtn" type="button">Muat Ulang</button>
+ </div>
+</div>
+
+<div class="modal-bg hidden" id="errorModal" role="alertdialog" aria-modal="true" aria-labelledby="errorTitle">
+ <div class="modal error-modal">
+  <div class="error-mark" id="errorIcon">!</div>
+  <h2 id="errorTitle">Data belum benar</h2>
+  <p class="modal-intro" id="errorMessage">Periksa kembali data yang kamu masukkan.</p>
+  <button class="btn primary" id="errorOkBtn" type="button">Mengerti</button>
+ </div>
+</div>
+
+<div class="modal-bg hidden" id="termsModal">
+ <div class="modal">
+  <h2 id="termsTitle">⚠️ Catatan Penting — Wajib Dibaca</h2>
+  <p class="modal-intro" id="termsIntro">Sebelum melanjutkan, pastikan kamu memahami ketentuan transaksi berikut.</p>
+  <div class="warning"><ul id="termsList"></ul></div>
+  <label class="agree"><input type="checkbox" id="agree"><span id="agreeText">Saya telah membaca, memahami, dan menyetujui seluruh ketentuan di atas.</span></label>
+  <button class="btn primary" id="continueBtn" disabled>Lanjutkan</button>
+  <button class="btn secondary" id="cancelBtn">Kembali</button>
+ </div>
+</div>
+
+<div class="modal-bg hidden" id="confirmModal">
+ <div class="modal">
+  <h2 id="confirmTitle">Konfirmasi Pesanan</h2>
+  <p class="modal-intro" id="confirmIntro">Periksa pesanan dan pilih metode pembayaran. Detail pembayaran akan dibahas melalui WhatsApp.</p>
+  <div class="summary">
+   <div class="rowline"><span id="confirmUserLabel">Username</span><strong id="confirmUser">-</strong></div>
+   <div class="rowline"><span id="confirmAmountLabel">Jumlah Robux</span><strong id="confirmAmount">-</strong></div>
+   <div class="rowline hidden" id="confirmVoucherRow"><span>Kode Voucher</span><strong id="confirmVoucher">-</strong></div>
+   <div class="rowline hidden" id="confirmBonusRow"><span>Bonus Robux</span><strong id="confirmBonus">-</strong></div>
+   <div class="rowline hidden" id="confirmReceivedRow"><span>Total Robux Diterima</span><strong id="confirmReceived">-</strong></div>
+   <div class="rowline total-line"><span id="confirmTotalLabel">Total</span><strong id="confirmTotal">-</strong></div>
+  </div>
+  <h3 id="paymentTitle">Pilih metode pembayaran</h3>
+  <div class="payments" id="payments"></div>
+  <button class="btn primary" id="sendBtn">Kirim Pesanan via WhatsApp</button>
+  <button class="btn secondary" id="backBtn">Kembali</button>
+ </div>
+</div>
+
+<script>
+/* ==========================================================
+   PENGATURAN WARBLOX — EDIT LANGSUNG DI INDEX.HTML
+   ========================================================== */
+const CONFIG = {
+  storeOpen: true,                 // true = BUKA | false = TUTUP
+  pricePerRobux: 115,              // Harga IDR per 1 Robux
+  usdRate: 16000,                  // Rupiah per 1 USD (kurs tampilan)
+  minRobux: 50,
+  maxRobux: 10000,
+  whatsappNumber: "6285217503714",
+  presetAmounts: [100, 200, 300, 400, 500, 1000],
+  ordersSuccessful: 0,             // Isi dengan jumlah pesanan sukses yang benar
+  robuxDelivered: 0,               // Isi dengan total Robux terkirim yang benar
+  averageProcess: "± 1 menit",
+  announcement: "Promo WARBLOX! Pembelian hanya melalui WhatsApp.",
+  paymentMethods: ["QRIS", "Rekber / Middleman"],
+  paymentImages: {
+    "QRIS": "https://cdn.phototourl.com/member/2026-12-29-da7303d8-5930-4786-a89f-116833f01634.png",
+    "Rekber / Middleman": "https://cdn.phototourl.com/member/2026-12-29-c21e9d07-ee45-432b-8ce3-a5803ab28c0b.png"
+  },
+  vouchers: [
+    { code: "WARBLOX-BA01", bonusMin: 1, bonusMax: 20, active: true },
+    { code: "WARBLOX-BA02", bonusMin: 5, bonusMax: 20, active: true }
+  ],
+  communityUrl: "",                // Isi link komunitas jika tersedia
+  currencyDefault: "IDR",
+  languageDefault: "ID",
+  terms: [
+    "Pastikan username Roblox benar. Gunakan username akun, bukan display name.",
+    "Akun Roblox wajib mengaktifkan 2-Step Verification (2SV) sebelum pesanan diproses.",
+    "Periksa kembali username dan jumlah Robux. Kesalahan data yang dimasukkan pembeli menjadi tanggung jawab pembeli.",
+    "Setelah pesanan diproses, kesalahan input dari pembeli tidak dapat dijadikan alasan pembatalan atau refund.",
+    "Pembayaran dan konfirmasi hanya dilakukan melalui WhatsApp resmi WARBLOX. Detail pembayaran akan diberikan admin.",
+    "WARBLOX tidak pernah meminta password atau kode OTP. Jangan berikan data rahasia akun kepada siapa pun."
+  ]
+};
+/* ========================================================== */
+
+const $=id=>document.getElementById(id);
+let amount=0, currency=CONFIG.currencyDefault, lang=CONFIG.languageDefault, payment=CONFIG.paymentMethods[0];
+let termsCooldown=5, termsCooldownInterval=null;
+let appliedVoucher=null, voucherBonus=0;
+let robloxUser=null, robloxCheckTimer=null, robloxCheckSequence=0;
+const words={
+ ID:{eyebrow:"SEND ROBUX RESMI · TANPA PASSWORD",line1:"Top Up Robux,",line2:"lebih praktis.",lead:"Pilih jumlah Robux, cek total harga, lalu lanjutkan pesanan melalui WhatsApp. Pembayaran dan konfirmasi dilakukan langsung bersama admin.",orders:"pesanan sukses",robux:"Robux terkirim",time:"rata-rata proses",community:"Gabung komunitas",order:"🛒 Buat Pesanan",username:"Username Roblox",usernamePh:"Masukkan username Roblox",amount:"Pilih jumlah Robux",custom:"Atau masukkan jumlah sendiri",unitPrice:"Harga bebas: {price} / Robux",usernameHint:"Pastikan username benar, bukan display name.",limits:"Minimum {min} R$ · Maksimum {max} R$",summary:"📋 Ringkasan",sumUser:"Username",sumAmount:"Jumlah Robux",total:"Total harga",store:"Status toko:",open:"BUKA",closed:"TUTUP",orderBtn:"Pesan Sekarang",note:"Pesanan akan diteruskan ke WhatsApp. Tidak ada pembayaran di halaman ini.",closedNote:"Toko sedang tutup. Silakan kembali nanti.",terms:"⚠️ Catatan Penting — Wajib Dibaca",termsIntro:"Sebelum melanjutkan, pastikan kamu memahami ketentuan transaksi berikut.",agree:"Saya telah membaca, memahami, dan menyetujui seluruh ketentuan di atas.",continue:"Lanjutkan",back:"Kembali",confirm:"Konfirmasi Pesanan",confirmIntro:"Periksa pesanan dan pilih metode pembayaran. Detail pembayaran akan dibahas melalui WhatsApp.",payment:"Pilih metode pembayaran",send:"Kirim Pesanan via WhatsApp",footer:"Layanan top up Robux",invalidUser:"Masukkan username Roblox yang valid.",invalidAmount:"Jumlah Robux harus antara {min} dan {max}.",currency:"Mata uang"},
+ EN:{eyebrow:"OFFICIAL ROBUX DELIVERY · NO PASSWORD",line1:"Top Up Robux,",line2:"made simple.",lead:"Choose your Robux amount, check the total, then continue your order through WhatsApp. Payment and confirmation are handled directly with our admin.",orders:"successful orders",robux:"Robux delivered",time:"average processing",community:"Join community",order:"🛒 Create Order",username:"Roblox Username",usernamePh:"Enter Roblox username",amount:"Choose Robux amount",custom:"Or enter a custom amount",unitPrice:"Custom price: {price} / Robux",usernameHint:"Make sure this is your username, not your display name.",limits:"Minimum {min} R$ · Maximum {max} R$",summary:"📋 Order Summary",sumUser:"Username",sumAmount:"Robux Amount",total:"Total price",store:"Store status:",open:"OPEN",closed:"CLOSED",orderBtn:"Order Now",note:"Your order will be sent to WhatsApp. No payment is made on this page.",closedNote:"The store is currently closed. Please come back later.",terms:"⚠️ Important Notice — Please Read",termsIntro:"Before continuing, make sure you understand the following terms.",agree:"I have read, understood, and agree to all the terms above.",continue:"Continue",back:"Back",confirm:"Confirm Order",confirmIntro:"Review your order and choose a payment method. Payment details will be discussed on WhatsApp.",payment:"Choose payment method",send:"Send Order via WhatsApp",footer:"Robux top-up service",invalidUser:"Please enter a valid Roblox username.",invalidAmount:"Robux amount must be between {min} and {max}.",currency:"Currency"}
+};
+function money(idr){
+ if(currency==="USD") return new Intl.NumberFormat(lang==="ID"?"en-US":"en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(idr/CONFIG.usdRate);
+ return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(idr);
+}
+function fmt(n){return Number(n).toLocaleString(lang==="ID"?"id-ID":"en-US")}
+function tr(key){return words[lang][key]}
+function showError(title,message,focusId){
+ const modal=$("errorModal");
+ $("errorTitle").textContent=title;
+ $("errorMessage").textContent=message;
+ modal.classList.remove("hidden");
+ modal.dataset.focusTarget=focusId||"";
+}
+function closeError(){
+ const target=$("errorModal").dataset.focusTarget;
+ $("errorModal").classList.add("hidden");
+ if(target){const el=$(target);if(el){el.focus();el.closest(".field")?.classList.add("invalid");}}
+}
+function setButtonLoading(button,loading,label){
+ if(!button)return;
+ if(loading){button.dataset.originalText=button.textContent;button.textContent=label;button.classList.add("is-loading");button.disabled=true;}
+ else{button.textContent=button.dataset.originalText||button.textContent;button.classList.remove("is-loading");button.disabled=false;}
+}
+function animateTicker(el,target,duration=1100){
+ if(!el)return;
+ const end=Math.max(0,Number(target)||0),start=0,begin=performance.now();
+ const format=n=>Math.round(n).toLocaleString(lang==="ID"?"id-ID":"en-US");
+ el.classList.remove("tick-pop");el.textContent=format(start);
+ const step=now=>{const t=Math.min(1,(now-begin)/duration),eased=1-Math.pow(1-t,4);el.textContent=format(start+(end-start)*eased);if(t<1)requestAnimationFrame(step);else{el.textContent=format(end);el.classList.add("tick-pop");}};
+ requestAnimationFrame(step);
+}
+function scrambleText(el,finalText,duration=1050){
+ if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches){if(el)el.textContent=finalText;return;}
+ const chars="!<>-_\\/[]{}—=+*^?#________";let frame=0;const total=Math.ceil(duration/28);
+ const run=()=>{let output="";for(let i=0;i<finalText.length;i++){const ch=finalText[i];if(ch===" "||ch===","){output+=ch;continue;}const reveal=Math.min(1,Math.max(0,(frame/total*1.25)-(i/finalText.length)*.35));output+=Math.random()<reveal?ch:chars[Math.floor(Math.random()*chars.length)];}el.textContent=output;frame++;if(frame<=total)requestAnimationFrame(run);else el.textContent=finalText;};
+ requestAnimationFrame(run);
+}
+function morphButton(button,action,label){
+ if(!button||button.disabled)return;
+ button.classList.add("morph-press");
+ setTimeout(()=>button.classList.remove("morph-press"),320);
+ action();
+}
+function setAmount(n, fromPreset=false){
+ const raw=String(n ?? "").trim();
+ const v=raw===""?0:Number(raw);
+ amount=Number.isSafeInteger(v)&&v>=CONFIG.minRobux&&v<=CONFIG.maxRobux?v:0;
+ if(fromPreset) $("customAmount").value=amount||"";
+ document.querySelectorAll(".amount").forEach(b=>b.classList.toggle("active",Number(b.dataset.amount)===amount));
+ renderSummary();
+}
+function setRobloxStatus(message,state=""){
+ const el=$("robloxValidationStatus");
+ el.textContent=message;el.className="roblox-validation-status"+(state?" "+state:"");
+}
+function resetRobloxValidation(message="Username akan diperiksa otomatis oleh Roblox."){
+ robloxUser=null;$("robloxProfile").classList.add("hidden");$("robloxAvatar").removeAttribute("src");setRobloxStatus(message);
+}
+async function validateRobloxUsername(rawUsername){
+ const username=String(rawUsername||"").trim();
+ const sequence=++robloxCheckSequence;
+ if(robloxCheckTimer){clearTimeout(robloxCheckTimer);robloxCheckTimer=null;}
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+  resetRobloxValidation(username?"Format username tidak sesuai. Gunakan 3–20 karakter: huruf, angka, atau underscore.":"Username akan diperiksa otomatis oleh Roblox.");return null;
+ }
+ setRobloxStatus("Memeriksa username ke server Roblox…","checking");
+ try{
+  const response=await fetch("/api/roblox-user",{
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({username})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||(response.status===429?"Terlalu banyak permintaan. Coba lagi sebentar.":`Server validasi merespons (${response.status}).`));
+  if(sequence!==robloxCheckSequence||$("username").value.trim()!==username)return null;
+  const user=result.user;
+  if(!user){resetRobloxValidation("Username tidak ditemukan. Periksa ejaan username akun Roblox.");setRobloxStatus("✕ Username tidak ditemukan. Periksa ejaan username akun Roblox.","invalid");return null;}
+  robloxUser={id:user.id,name:user.name,displayName:user.displayName||user.name,requestedUsername:username};
+  $("robloxProfileName").textContent=user.displayName||user.name;
+  $("robloxProfileMeta").textContent="@"+user.name+" · User ID: "+user.id;
+  if(result.avatarUrl)$("robloxAvatar").src=result.avatarUrl;
+  $("robloxProfile").classList.remove("hidden");
+  setRobloxStatus("✓ Username berhasil diverifikasi oleh Roblox.","valid");
+  return robloxUser;
+ }catch(error){
+  if(sequence!==robloxCheckSequence)return null;
+  resetRobloxValidation("Tidak dapat menghubungi API Roblox. Periksa koneksi lalu coba lagi.");
+  setRobloxStatus("⚠ "+(error.message||"Validasi gagal. Coba lagi."),"warning");
+  return null;
+ }
+}
+function scheduleRobloxValidation(){
+ const username=$("username").value.trim();
+ robloxUser=null;$("robloxProfile").classList.add("hidden");$("robloxAvatar").removeAttribute("src");
+ if(robloxCheckTimer)clearTimeout(robloxCheckTimer);
+ if(!username){resetRobloxValidation();return;}
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){resetRobloxValidation("Format username tidak sesuai. Gunakan 3–20 karakter: huruf, angka, atau underscore.");return;}
+ setRobloxStatus("Menunggu sebentar sebelum memeriksa…","checking");
+ robloxCheckTimer=setTimeout(()=>validateRobloxUsername(username),650);
+}
+function renderSummary(){
+ const typed=String($("customAmount").value||"").trim();
+ const typedNumber=typed!==""?Number(typed):0;
+ const displayAmount=Number.isSafeInteger(typedNumber)&&typedNumber>0?typedNumber:amount;
+ $("sumUser").textContent=$("username").value.trim()||"-";
+ $("sumAmount").textContent=fmt(displayAmount)+" R$";
+ $("sumVoucherRow").classList.toggle("hidden",!appliedVoucher);
+ $("sumBonusRow").classList.toggle("hidden",!appliedVoucher);
+ $("sumReceivedRow").classList.toggle("hidden",!appliedVoucher);
+ if(appliedVoucher){
+   $("sumVoucher").textContent=appliedVoucher.code;
+   $("sumBonus").textContent="+"+fmt(voucherBonus)+" R$";
+   $("sumReceived").textContent=fmt(displayAmount+voucherBonus)+" R$";
+ }
+ $("total").textContent=money(displayAmount*CONFIG.pricePerRobux);
+}
+function renderTerms(){
+ $("termsList").innerHTML=CONFIG.terms.map(t=>`<li>${t}</li>`).join("");
+}
+function renderPayments(){
+ if(!CONFIG.paymentMethods.includes(payment)) payment=CONFIG.paymentMethods[0];
+ $("payments").innerHTML=CONFIG.paymentMethods.map(m=>`<button class="pay ${m===payment?"active":""}" type="button" data-pay="${m}">
+   <img src="${CONFIG.paymentImages[m]||""}" alt="${m}" loading="lazy">
+   <span>${m}</span>
+ </button>`).join("");
+ document.querySelectorAll(".pay").forEach(b=>b.addEventListener("click",()=>{
+   payment=b.dataset.pay;
+   document.querySelectorAll(".pay").forEach(x=>x.classList.toggle("active",x===b));
+ }));
+}
+function applyVoucher(){
+ const btn=$("applyVoucherBtn");
+ if(btn.disabled)return;
+ const entered=$("voucherInput").value.trim().toUpperCase();
+ btn.classList.add("is-loading");btn.disabled=true;btn.textContent="Memeriksa";
+ setTimeout(()=>{
+  btn.classList.remove("is-loading");btn.disabled=false;btn.textContent="Pakai";
+  if(!entered){appliedVoucher=null;voucherBonus=0;$("voucherMessage").textContent="Masukkan kode voucher terlebih dahulu.";$("voucherMessage").className="hint voucher-message-error";renderSummary();showError("Kode voucher kosong","Masukkan kode voucher terlebih dahulu.","voucherInput");return;}
+  const found=CONFIG.vouchers.find(v=>String(v.code).toUpperCase()===entered);
+  if(!found||!found.active){appliedVoucher=null;voucherBonus=0;$("voucherMessage").textContent="Kode voucher tidak valid atau sudah tidak aktif.";$("voucherMessage").className="hint voucher-message-error";renderSummary();showError("Voucher tidak valid","Kode voucher tidak ditemukan atau sudah tidak aktif. Periksa kembali kode yang kamu masukkan.","voucherInput");return;}
+  const min=Math.ceil(Number(found.bonusMin)),max=Math.floor(Number(found.bonusMax));
+  if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||min<0||max<min){appliedVoucher=null;voucherBonus=0;$("voucherMessage").textContent="Pengaturan bonus voucher tidak valid. Hubungi admin.";$("voucherMessage").className="hint voucher-message-error";renderSummary();showError("Voucher bermasalah","Pengaturan bonus voucher belum benar. Silakan hubungi admin WARBLOX.");return;}
+  appliedVoucher={code:found.code};voucherBonus=Math.floor(Math.random()*(max-min+1))+min;$("voucherInput").value=found.code;
+  $("voucherMessage").textContent="Voucher berhasil digunakan! Bonus Robux: +"+fmt(voucherBonus)+" R$.";$("voucherMessage").className="hint voucher-message-success";renderSummary();
+ },420);
+}
+
+function renderLanguage(){
+ const w=words[lang];
+ const ids={eyebrow:"eyebrow",line1:"heroLine1",line2:"heroLine2",lead:"heroLead",orders:"ordersLabel",robux:"robuxLabel",time:"timeLabel",community:"communityText",order:"orderTitle",username:"usernameLabel",usernamePh:"username",amount:"amountLabel",custom:"customLabel",summary:"summaryTitle",sumUser:"summaryUsernameLabel",sumAmount:"summaryAmountLabel",total:"totalLabel",store:"storeLabel",orderBtn:"orderBtn",note:"orderNote",closedNote:"closedNote",terms:"termsTitle",termsIntro:"termsIntro",agree:"agreeText",continue:"continueBtn",confirm:"confirmTitle",confirmIntro:"confirmIntro",payment:"paymentTitle",send:"sendBtn",back:"backBtn",footer:"footerText"};
+ Object.entries(ids).forEach(([k,id])=>{if(k==="usernamePh")$(id).placeholder=w.usernamePh;else $(id).textContent=w[k]});
+ $("limits").textContent=w.limits.replace("{min}",fmt(CONFIG.minRobux)).replace("{max}",fmt(CONFIG.maxRobux));
+ $("unitPrice").textContent=w.unitPrice.replace("{price}",money(CONFIG.pricePerRobux));
+ $("usernameHint").textContent=w.usernameHint;
+ $("storeStatus").textContent=CONFIG.storeOpen?w.open:w.closed;
+ $("storeStatus").className=CONFIG.storeOpen?"open":"closed";
+ $("closedNote").hidden=CONFIG.storeOpen;
+ $("orderBtn").disabled=!CONFIG.storeOpen;
+ $("closedScreen").classList.toggle("hidden",CONFIG.storeOpen);
+ document.body.classList.toggle("store-is-closed",!CONFIG.storeOpen);
+ $("year").textContent=new Date().getFullYear();
+ $("idrBtn").classList.toggle("active",currency==="IDR");$("usdBtn").classList.toggle("active",currency==="USD");
+ $("idBtn").classList.toggle("active",lang==="ID");$("enBtn").classList.toggle("active",lang==="EN");
+ renderSummary();
+}
+function renderAmounts(){
+ $("amounts").innerHTML=CONFIG.presetAmounts.map(n=>`<button type="button" class="amount" data-amount="${n}">${fmt(n)} R$<small>${money(n*CONFIG.pricePerRobux)}</small></button>`).join("");
+ document.querySelectorAll(".amount").forEach(b=>b.addEventListener("click",()=>setAmount(b.dataset.amount,true)));
+}
+function refresh(){
+ renderAmounts();renderLanguage();renderTerms();renderPayments();
+ $("ordersStat").textContent=fmt(CONFIG.ordersSuccessful);
+ $("robuxStat").textContent=fmt(CONFIG.robuxDelivered);
+ $("timeStat").textContent=CONFIG.averageProcess;
+ $("communityLink").href=CONFIG.communityUrl||"#";
+ $("communityLink").style.display=CONFIG.communityUrl?"inline-flex":"none";
+}
+$("username").addEventListener("input",()=>{$("username").closest(".field")?.classList.remove("invalid");renderSummary();scheduleRobloxValidation();});
+$("customAmount").addEventListener("input",()=>$("customAmount").closest(".field")?.classList.remove("invalid"));
+$("applyVoucherBtn").addEventListener("click",()=>{const b=$("applyVoucherBtn");b.classList.remove("morph-press");void b.offsetWidth;b.classList.add("morph-press");applyVoucher();});
+$("voucherInput").addEventListener("input",()=>{
+ appliedVoucher=null;voucherBonus=0;
+ $("voucherMessage").textContent="Tekan Pakai untuk memvalidasi kode voucher.";
+ $("voucherMessage").style.color="";renderSummary();
+});
+$("customAmount").addEventListener("input",e=>setAmount(e.target.value,false));
+$("idrBtn").onclick=()=>{currency="IDR";refresh()};
+$("usdBtn").onclick=()=>{currency="USD";refresh()};
+$("idBtn").onclick=()=>{lang="ID";refresh()};
+$("enBtn").onclick=()=>{lang="EN";refresh()};
+$("orderBtn").onclick=()=>{
+ $("orderBtn").classList.remove("morph-press");void $("orderBtn").offsetWidth;$("orderBtn").classList.add("morph-press");
+ if(!CONFIG.storeOpen){$("closedScreen").classList.remove("hidden");return;}
+ const u=$("username").value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){showError("Username Roblox tidak valid",tr("invalidUser"),"username");return;}
+ if(!robloxUser||robloxUser.requestedUsername.toLowerCase()!==u.toLowerCase()){
+  showError("Username belum diverifikasi","Tunggu pemeriksaan username selesai. Jika belum muncul hasilnya, klik kolom username lalu coba lagi.","username");
+  validateRobloxUsername(u);return;
+ }
+ const typedAmount=String($("customAmount").value||"").trim();
+ const parsedAmount=typedAmount===""?0:Number(typedAmount);
+ if(!Number.isSafeInteger(parsedAmount)||parsedAmount<CONFIG.minRobux||parsedAmount>CONFIG.maxRobux){showError("Jumlah Robux tidak valid",tr("invalidAmount").replace("{min}",fmt(CONFIG.minRobux)).replace("{max}",fmt(CONFIG.maxRobux)),"customAmount");return;}
+ amount=parsedAmount;renderSummary();
+ if(termsCooldownInterval)clearInterval(termsCooldownInterval);
+ termsCooldown=5;$("agree").checked=false;$("continueBtn").disabled=true;$("continueBtn").textContent=`Lanjutkan (${termsCooldown})`;
+ $("termsModal").classList.remove("hidden");
+ termsCooldownInterval=setInterval(()=>{
+  termsCooldown--;
+  if(termsCooldown<=0){clearInterval(termsCooldownInterval);termsCooldownInterval=null;$("continueBtn").textContent=tr("continue");}
+  else{$("continueBtn").textContent=`${tr("continue")} (${termsCooldown})`;}
+  $("continueBtn").disabled=!$("agree").checked||termsCooldown>0;
+ },1000);
+};
+$("agree").onchange=e=>$("continueBtn").disabled=!e.target.checked||termsCooldown>0;
+$("cancelBtn").onclick=()=>{
+ if(termsCooldownInterval){clearInterval(termsCooldownInterval);termsCooldownInterval=null;}
+ $("termsModal").classList.add("hidden");
+};
+$("continueBtn").onclick=()=>{
+ if(!$("agree").checked||termsCooldown>0)return;
+ if(termsCooldownInterval){clearInterval(termsCooldownInterval);termsCooldownInterval=null;}
+ $("termsModal").classList.add("hidden");
+ $("confirmUser").textContent=$("username").value.trim();
+ $("confirmAmount").textContent=fmt(amount)+" R$";
+ $("confirmVoucherRow").classList.toggle("hidden",!appliedVoucher);
+ $("confirmBonusRow").classList.toggle("hidden",!appliedVoucher);
+ $("confirmReceivedRow").classList.toggle("hidden",!appliedVoucher);
+ if(appliedVoucher){
+   $("confirmVoucher").textContent=appliedVoucher.code;
+   $("confirmBonus").textContent="+"+fmt(voucherBonus)+" R$";
+   $("confirmReceived").textContent=fmt(amount+voucherBonus)+" R$";
+ }
+ $("confirmTotal").textContent=money(amount*CONFIG.pricePerRobux);
+ $("confirmModal").classList.remove("hidden");
+};
+$("backBtn").onclick=()=>$("confirmModal").classList.add("hidden");
+$("sendBtn").onclick=()=>{
+ const typedAmount=String($("customAmount").value||"").trim();
+ const latestAmount=typedAmount===""?0:Number(typedAmount);
+ if(!Number.isSafeInteger(latestAmount)||latestAmount<CONFIG.minRobux||latestAmount>CONFIG.maxRobux){$("confirmModal").classList.add("hidden");showError("Jumlah Robux tidak valid",tr("invalidAmount").replace("{min}",fmt(CONFIG.minRobux)).replace("{max}",fmt(CONFIG.maxRobux)),"customAmount");return;}
+ const currentUser=$("username").value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(currentUser)||!robloxUser||robloxUser.requestedUsername.toLowerCase()!==currentUser.toLowerCase()){$("confirmModal").classList.add("hidden");showError("Username belum valid","Username Roblox harus berhasil diverifikasi sebelum pesanan dikirim.","username");validateRobloxUsername(currentUser);return;}
+ amount=latestAmount;
+ const total=amount*CONFIG.pricePerRobux;
+ const msg=["Halo WARBLOX,","Saya ingin memesan Robux.","",`Username: ${currentUser}`,`Jumlah Robux: ${fmt(amount)} R$`,`Total: ${money(total)}`,`Mata uang tampilan: ${currency}`,`Metode Pembayaran: ${payment}`];
+ if(appliedVoucher)msg.push(`Kode Voucher: ${appliedVoucher.code}`,`Bonus Robux: +${fmt(voucherBonus)} R$`,`Total Robux Diterima: ${fmt(amount+voucherBonus)} R$`);
+ msg.push("","Saya sudah membaca dan menyetujui ketentuan transaksi.","Mohon info langkah pembayaran selanjutnya. Terima kasih.");
+ const msgText=msg.join("\n");
+ const url=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msgText)}`;
+ const btn=$("sendBtn");btn.classList.add("is-loading");btn.disabled=true;btn.textContent="Membuka WhatsApp";
+ const win=window.open(url,"_blank","noopener");
+ setTimeout(()=>{btn.classList.remove("is-loading");btn.disabled=false;btn.textContent=tr("send");if(!win)showError("WhatsApp tidak terbuka","Izinkan pop-up untuk situs ini, lalu tekan tombol kirim sekali lagi.");},650);
+};
+$("errorOkBtn").addEventListener("click",closeError);
+$("errorModal").addEventListener("click",e=>{if(e.target===$("errorModal"))closeError();});
+$("closedRefreshBtn").addEventListener("click",()=>location.reload());
+refresh();
+// Hero headline scramble and count-up stats on first display.
+scrambleText($("heroLine1"),words[lang].line1,1050);
+scrambleText($("heroLine2"),words[lang].line2,1250);
+animateTicker($("ordersStat"),CONFIG.ordersSuccessful,1150);
+animateTicker($("robuxStat"),CONFIG.robuxDelivered,1350);
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker:', err));
+  });
+}
+</script>
+</body></html>
